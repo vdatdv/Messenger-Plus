@@ -1,0 +1,5 @@
+# Stability rollback for Messenger 589.0.0
+
+The reported iOS 26.3.1 crash terminates with CODESIGNING / Invalid Page, EXC_BAD_ACCESS (SIGKILL), KERN_PROTECTION_FAILURE in the LightSpeedEngine text segment. This does not prove which patch caused the fault, but the two experimental privacy features introduced inline MSHookFunction calls into that framework. The typing hook was installed even with its preference off.
+
+This stability revision excludes both experimental hook implementation files from the build, removes their installer calls, and hides both settings switches. Previous source and preference keys are retained for history; existing preference values cannot activate the removed hooks. All original project features and the Intel build workflow are unchanged. This is a crash isolation fix, not a device-verified repair. Do not restore executable-page patching or bypass code-signing checks. Rebuild using an input IPA without duplicate tweaks, sign normally and test launch, login, chat navigation and repeated relaunches. If the crash persists, inspect a fresh crash report and compare against the unmodified upstream tweak and input IPA.

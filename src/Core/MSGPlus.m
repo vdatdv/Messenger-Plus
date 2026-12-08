@@ -37,6 +37,8 @@ NSString *const MSGPKeySaveOnLongPress = @"saveOnLongPress";
 
 NSString *const MSGPKeyDownloadHDMedia = @"downloadHDMedia";
 NSString *const MSGPKeyCallConfirmation = @"callConfirmation";
+NSString *const MSGPKeyAntiUnsend = @"antiUnsend";
+NSString *const MSGPKeyDisableTyping = @"disableTyping";
 NSString *const MSGPKeyReadChatsAnonymously = @"readChatsAnonymously";
 NSString *const MSGPKeyNoScreenshotDetection = @"noScreenshotDetection";
 NSString *const MSGPKeyAllowScreenCapture = @"allowScreenCapture";
