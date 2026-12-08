@@ -1,8 +1,9 @@
 // Experimental outgoing typing suppression, scoped to the inspected Messenger
-// 582.0.0 build. Do not assume the private C ABI is stable across versions.
+// 582.0.0 and 589.0.0 builds. Do not assume the private C ABI is stable across versions.
 #import "MSGPlus.h"
 #import "MSGPPrefs.h"
 #import "MSGPTrace.h"
+#import "MSGPPrivacyCompatibility.h"
 #import <substrate.h>
 #import <dlfcn.h>
 #import <stdint.h>
@@ -17,12 +18,9 @@ static int32_t MSGPTypingStart(void *context, void *args) {
 }
 
 void MSGPInitTypingHooks(void) {
-    NSString *version = [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"];
-    if (![version isEqualToString:@"582.0.0"]) return;
-    void *target = dlsym(RTLD_DEFAULT, "MCQTamClientTypingIndicatorStart");
-    Dl_info info = {};
-    if (!target || !dladdr(target, &info) || !info.dli_fname ||
-        !strstr(info.dli_fname, "/LightSpeedEngine.framework/LightSpeedEngine")) return;
+    if (!MSGPVerifiedPrivacyBuild()) return;
+    void *target = MSGPPrivacyEngineSymbol("MCQTamClientTypingIndicatorStart");
+    if (!target) return;
     MSGP_ONCE(gTyping) {
         MSHookFunction(target, (void *)MSGPTypingStart, (void **)&MSGPOriginalTypingStart);
         MSGPDiag(@"typing", @"experimental outgoing typing hook installed");

@@ -1,2 +1,5 @@
 # Experimental typing suppression
 This branch is not a tested release. The private symbol is present in Messenger 582.0.0. The inferred ABI is not guaranteed by Meta. The toggle is off by default and the hook is version-gated. Use a clean decrypted IPA, not an IPA already containing other tweaks. Test on a secondary account: off = normal typing; on = no outgoing typing; off again = normal typing. Check sending, receiving, reconnection and crash logs. Anti-unsend is not implemented: database deletion/expiration semantics require separate validation. No third-party binaries are included.
+
+## Messenger 589.0.0 compatibility
+Static inspection of supplied build 1127256955 found both exported symbols, the same two-argument typing function pattern and the exact original deletion SQL. The compatibility gate accepts only the inspected 582.0.0 (1084662339) and 589.0.0 (1127256955) builds. Resolve symbols specifically in the loaded LightSpeedEngine, not system SQLite. Device behavior and deletion-reason semantics remain unverified; retain the experimental opt-in and test before relying on it.

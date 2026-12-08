@@ -1,10 +1,11 @@
-// Experimental local text retention for Messenger 582.0.0.
+// Experimental local text retention for Messenger 582.0.0 and 589.0.0.
 // The exact original SQL and exported SQLite symbol were observed in the
 // supplied LightSpeedEngine binary. The meaning of reason 1 is inferred,
 // not a documented API. Never intercept generic attachment DELETE queries.
 #import "MSGPlus.h"
 #import "MSGPPrefs.h"
 #import "MSGPTrace.h"
+#import "MSGPPrivacyCompatibility.h"
 #import <substrate.h>
 #import <dlfcn.h>
 #import <string.h>
@@ -41,12 +42,9 @@ void MSGPInitAntiUnsendHooks(void) {
         enabledAtLaunch = MSGPEnabled(MSGPKeyAntiUnsend);
     });
     if (!enabledAtLaunch) return;
-    NSString *version = [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"];
-    if (![version isEqualToString:@"582.0.0"]) return;
-    void *target = dlsym(RTLD_DEFAULT, "sqlite3_prepare_v2");
-    Dl_info info = {};
-    if (!target || !dladdr(target, &info) || !info.dli_fname ||
-        !strstr(info.dli_fname, "/LightSpeedEngine.framework/LightSpeedEngine")) return;
+    if (!MSGPVerifiedPrivacyBuild()) return;
+    void *target = MSGPPrivacyEngineSymbol("sqlite3_prepare_v2");
+    if (!target) return;
     MSGP_ONCE(gAntiUnsend) {
         MSHookFunction(target, (void *)MSGPPrepare, (void **)&MSGPOriginalPrepare);
         MSGPDiag(@"unsend", @"experimental local text retention hook installed");

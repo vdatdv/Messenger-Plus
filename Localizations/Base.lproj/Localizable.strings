@@ -97,9 +97,9 @@
 "row.readchats.desc" = "Open a chat without sending a read receipt";
 "row.readchats.title" = "Read Chats Anonymously";
 "row.antiunsend.title" = "Anti-Unsend (Experimental)";
-"row.antiunsend.desc" = "Keep eligible deleted text locally on 582.0.0. Restart Messenger after changing this setting.";
+"row.antiunsend.desc" = "Keep eligible deleted text locally on supported 582.0.0 and 589.0.0 builds. Restart Messenger after changing this setting.";
 "row.disabletyping.title" = "Hide Typing Indicator (Experimental)";
-"row.disabletyping.desc" = "Suppress outgoing typing on Messenger 582.0.0; off by default.";
+"row.disabletyping.desc" = "Suppress outgoing typing on supported Messenger 582.0.0 and 589.0.0 builds; off by default.";
 "row.reset.title" = "Reset All Settings";
 "row.savelongpress.desc" = "Hold a photo or video to save it to your camera roll";
 "row.savelongpress.title" = "Long-Press to Save";
