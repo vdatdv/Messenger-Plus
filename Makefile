@@ -44,6 +44,7 @@ MessengerPlus_FILES = \
 	src/Features/Confirmation/MSGPConfirmHooks.xm \
 	src/Features/Privacy/MSGPReadReceiptHooks.xm \
 	src/Features/Privacy/MSGPTypingHooks.xm \
+	src/Features/Privacy/MSGPAntiUnsendHooks.xm \
 	src/Features/Privacy/MSGPScreenshotHooks.xm \
 	src/Features/Stories/MSGPStoryHooks.xm \
 	src/Features/TabBar/MSGPTabBarHooks.xm \

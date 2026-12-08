@@ -77,6 +77,7 @@ extern NSString *const MSGPKeyDownloadHDMedia;    // Save the original file, not
 extern NSString *const MSGPKeyCallConfirmation;     // Ask before an audio or video call
 
 #pragma mark Privacy
+extern NSString *const MSGPKeyAntiUnsend; // Experimental local text retention
 extern NSString *const MSGPKeyDisableTyping; // Experimental: suppress outgoing typing start
 extern NSString *const MSGPKeyReadChatsAnonymously;  // Open a chat without sending a read receipt
 extern NSString *const MSGPKeyNoScreenshotDetection; // Never report a screenshot
