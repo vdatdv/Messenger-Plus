@@ -16,8 +16,6 @@ extern void MSGPInitTabBarHooks(void);
 extern void MSGPInitMediaHooks(void);
 extern void MSGPInitCallHooks(void);
 extern void MSGPInitReadReceiptHooks(void);
-extern void MSGPInitTypingHooks(void);
-extern void MSGPInitAntiUnsendHooks(void);
 extern void MSGPInitScreenshotHooks(void);
 extern void MSGPInitLinkHooks(void);
 extern void MSGPInitNotificationHooks(void);
@@ -33,8 +31,6 @@ static void MSGPInstallHooks(void) {
     MSGPInitMediaHooks();
     MSGPInitCallHooks();
     MSGPInitReadReceiptHooks();
-    MSGPInitTypingHooks();
-    MSGPInitAntiUnsendHooks();
     MSGPInitScreenshotHooks();
     MSGPInitLinkHooks();
     MSGPInitNotificationHooks();
