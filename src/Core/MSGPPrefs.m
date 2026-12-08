@@ -49,6 +49,7 @@ static NSString *const kSuiteName = @"com.shajon.msgplus";
         // Withholding a read receipt changes what other people are told, so it
         // is the user's call to make rather than a default.
         MSGPKeyReadChatsAnonymously : @NO,
+        MSGPKeyDisableTyping : @NO,
         MSGPKeyNoScreenshotDetection : @YES,
         MSGPKeyAllowScreenCapture : @YES,
         // The automatic sweep is the schedule, not every launch: a launch sweep

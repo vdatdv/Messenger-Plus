@@ -96,6 +96,8 @@
 "row.notifyupdates.title" = "Update Notifications";
 "row.readchats.desc" = "Open a chat without sending a read receipt";
 "row.readchats.title" = "Read Chats Anonymously";
+"row.disabletyping.title" = "Hide Typing Indicator (Experimental)";
+"row.disabletyping.desc" = "Suppress outgoing typing on Messenger 582.0.0; off by default.";
 "row.reset.title" = "Reset All Settings";
 "row.savelongpress.desc" = "Hold a photo or video to save it to your camera roll";
 "row.savelongpress.title" = "Long-Press to Save";

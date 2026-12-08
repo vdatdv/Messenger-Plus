@@ -772,6 +772,8 @@ static NSArray<NSDictionary *> *MSGPCategoryCatalog(void) {
             MSGPSection(nil, @[
                 MSGPSwitchRow(MSGPKeyReadChatsAnonymously, MSGPL(@"row.readchats.title"),
                               MSGPL(@"row.readchats.desc"), @"eye.slash"),
+                MSGPSwitchRow(MSGPKeyDisableTyping, MSGPL(@"row.disabletyping.title"),
+                              MSGPL(@"row.disabletyping.desc"), @"ellipsis.bubble"),
                 MSGPSwitchRow(MSGPKeyNoScreenshotDetection, MSGPL(@"row.noscreenshot.title"),
                               MSGPL(@"row.noscreenshot.desc"), @"camera.viewfinder"),
                 MSGPSwitchRow(MSGPKeyAllowScreenCapture, MSGPL(@"row.allowcapture.title"),
