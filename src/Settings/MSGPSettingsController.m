@@ -27,6 +27,7 @@
 #import "MSGPSheet.h"
 #import "MSGPToast.h"
 #import "MSGPTrace.h"
+#import "MSGPRecallSession.h"
 #import <objc/runtime.h>
 
 // The tweak's version is injected from the control file at build time
@@ -69,6 +70,7 @@ static NSString *const kActionWelcome    = @"welcome";
 static NSString *const kActionCheckUpdate = @"checkUpdate";
 static NSString *const kActionLogExport  = @"logExport";
 static NSString *const kActionLogClear   = @"logClear";
+static NSString *const kActionRecallSession = @"recallSession";
 
 /// Associated-object key for a switch's confirm-on-enable payload.
 static const void *kMSGPSwitchConfirmKey = &kMSGPSwitchConfirmKey;
@@ -772,6 +774,8 @@ static NSArray<NSDictionary *> *MSGPCategoryCatalog(void) {
             MSGPSection(nil, @[
                 MSGPSwitchRow(MSGPKeyReadChatsAnonymously, MSGPL(@"row.readchats.title"),
                               MSGPL(@"row.readchats.desc"), @"eye.slash"),
+                MSGPActionRow(kActionRecallSession, MSGPL(@"row.recallsession.title"),
+                              MSGPL(@"row.recallsession.desc"), @"arrow.uturn.backward", NO),
                 MSGPSwitchRow(MSGPKeyNoScreenshotDetection, MSGPL(@"row.noscreenshot.title"),
                               MSGPL(@"row.noscreenshot.desc"), @"camera.viewfinder"),
                 MSGPSwitchRow(MSGPKeyAllowScreenCapture, MSGPL(@"row.allowcapture.title"),
@@ -901,6 +905,8 @@ static NSArray<NSDictionary *> *MSGPCategories(void) {
     } else if ([action isEqualToString:kActionLanguage]) {
         [self.navigationController pushViewController:[[MSGPLanguageController alloc] init]
                                              animated:YES];
+    } else if ([action isEqualToString:kActionRecallSession]) {
+        MSGPRecallSessionPresent(self);
     } else if ([action isEqualToString:kActionClearCache]) {
         [self clearCache];
     } else if ([action isEqualToString:kActionCacheSchedule]) {

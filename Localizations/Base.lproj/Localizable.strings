@@ -143,3 +143,6 @@
 "update.title" = "Update Available";
 "update.uptodate" = "You're on the latest version.";
 "update.whatsnew" = "What's New";
+
+"row.recallsession.title" = "Anti-Unsend (Session Test)";
+"row.recallsession.desc" = "Opt-in local text test with consenting participants; no permanent archive.";
