@@ -1,0 +1,5 @@
+# Native typing experiment for Messenger 589.0.0
+
+Based on the device-tested stable rollback 40567b1. A new branch is used; the stable branch remains unchanged. Static inspection of the supplied LightSpeedCore binary identified MPESettingsData -isTypingIndicatorsDisabled and MPESettings -_isTypingIndicatorsDisabledFromPersistentStorage, both B16@0:8. This experiment overrides only those Objective-C getters using method_setImplementation. It does not invoke the native account-setting mutation or patch executable pages. Whether the actual sending path consults these getters is not established. Do not treat the feature as a privacy guarantee.
+
+Fresh preference key defaults off. Enable in Privacy, terminate and reopen Messenger. On a second consenting account, test typing in a regular and E2EE chat, verify messages send, test after restart, disable and verify original behavior. If the indicator still appears, the native getter override is insufficient. No anti-unsend hook is included. Do not publish the IPA or overwrite the known stable build.

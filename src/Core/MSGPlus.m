@@ -38,7 +38,8 @@ NSString *const MSGPKeySaveOnLongPress = @"saveOnLongPress";
 NSString *const MSGPKeyDownloadHDMedia = @"downloadHDMedia";
 NSString *const MSGPKeyCallConfirmation = @"callConfirmation";
 NSString *const MSGPKeyAntiUnsend = @"antiUnsend";
-NSString *const MSGPKeyDisableTyping = @"disableTyping";
+// Fresh preference, so an earlier experimental setting cannot activate this hook.
+NSString *const MSGPKeyDisableTyping = @"disableTypingNative589";
 NSString *const MSGPKeyReadChatsAnonymously = @"readChatsAnonymously";
 NSString *const MSGPKeyNoScreenshotDetection = @"noScreenshotDetection";
 NSString *const MSGPKeyAllowScreenCapture = @"allowScreenCapture";
