@@ -145,4 +145,4 @@
 "update.whatsnew" = "What's New";
 
 "row.recallsession.title" = "Anti-Unsend (Session Test)";
-"row.recallsession.desc" = "Opt-in local text test with consenting participants; no permanent archive.";
+"row.recallsession.desc" = "Opt-in local text test. Results appear in the test chat; no permanent archive.";
